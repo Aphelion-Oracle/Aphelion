@@ -19,6 +19,8 @@
 #
 # Usage:
 #   tests/deployment/run.sh
+#
+# Exit status: 0 if every case passes, non-zero otherwise.
 
 set -uo pipefail
 
