@@ -4,6 +4,8 @@
 #
 # Usage: scripts/build-contracts.sh
 #
+# Output wasm files land in contracts/target/wasm32v1-none/release/.
+#
 # The target is `wasm32v1-none`, not `wasm32-unknown-unknown`. Since Rust 1.82
 # the latter enables reference-types and multi-value, which the Soroban
 # environment does not accept and which cannot easily be turned off; soroban-sdk
