@@ -18,6 +18,8 @@
 //! continuously and tolerates a flaky exchange, while the round loop reads a
 //! consistent snapshot on a fixed cadence. A node that loses its RPC endpoint
 //! keeps collecting, and catches up when the endpoint returns.
+//!
+//! See `aphelion.example.toml` for the full configuration reference.
 
 pub mod api;
 pub mod chain;

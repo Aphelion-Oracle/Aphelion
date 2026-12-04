@@ -11,6 +11,8 @@
 //! by the shared test vectors in `tests/vectors/price_message.json`, which are
 //! asserted from *both* sides (see `crates/aphelion-core/src/message.rs` and
 //! `contracts/aggregator/src/test_vectors.rs`).
+//!
+//! All prices are fixed-point integers scaled by [`PRICE_SCALE`] (10^8).
 
 pub mod feed;
 pub mod math;
