@@ -4,6 +4,8 @@ Every function on the five Aphelion contracts, what it costs to call, and who
 may call it. The README explains *why* the system is shaped this way; this is
 the surface it presents.
 
+<!-- See docs/node-operator.md for setup and troubleshooting guidance. -->
+
 > **Pre-alpha.** Interfaces, storage layouts and the canonical signing payload
 > may still change in backwards-incompatible ways. Anything marked
 > **consensus-breaking** below cannot change without every node and every

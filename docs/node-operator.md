@@ -8,6 +8,8 @@ rather than guessing.
 > **Pre-alpha.** Aphelion is unaudited and testnet-only. Do not bond stake you
 > are not prepared to lose to a bug.
 
+<!-- See docs/contracts.md for the full contract API reference. -->
+
 ---
 
 ## 1. Requirements
