@@ -7,6 +7,7 @@
 
 use soroban_sdk::{contractevent, Address, BytesN, Symbol};
 
+/// Published when a node is registered for the first time.
 #[contractevent]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NodeRegistered {

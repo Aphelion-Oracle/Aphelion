@@ -7,6 +7,7 @@
 
 use soroban_sdk::{contractevent, Address, String, Symbol};
 
+/// Published when a new governance proposal is queued.
 #[contractevent]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ProposalQueued {

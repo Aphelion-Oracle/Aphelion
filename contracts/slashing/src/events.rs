@@ -8,6 +8,7 @@ use soroban_sdk::{contractevent, Address, BytesN, String, Symbol, Vec};
 
 use crate::types::{DisputeStatus, ElectionStatus};
 
+/// Published when a new dispute is opened against a node.
 #[contractevent]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DisputeOpened {
