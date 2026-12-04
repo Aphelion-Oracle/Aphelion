@@ -173,6 +173,7 @@ jobs:
 
   audit:
     name: Advisories
+    # Checks every dependency in both workspaces for published advisories.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
