@@ -4,6 +4,9 @@
 # both. Deliberately absent: alerts on individual source fetch failures, which
 # happen constantly as exchanges rate-limit and would train the on-call to
 # ignore the channel.
+#
+# Severity legend: critical = costs stake or stops submissions; warning = needs
+# attention but no immediate stake risk.
 
 groups:
   - name: aphelion-node
