@@ -1,0 +1,2 @@
+# Deployment records written by scripts/deploy.sh land here as <network>.json.
+# This file keeps the directory tracked by git when no deployments exist yet.
