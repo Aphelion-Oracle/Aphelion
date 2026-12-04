@@ -10,6 +10,8 @@
 //! a node whose clock has drifted from the ledger's, and a node dying without
 //! taking the network with it.
 //!
+//! Run the multi-process tests with `cargo test -p aphelion-harness -- --test-threads=1`.
+//!
 //! # What is real and what is not
 //!
 //! Real: the node binary, the collector, Postgres and the migrations, the
