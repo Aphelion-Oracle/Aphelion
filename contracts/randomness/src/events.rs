@@ -10,6 +10,7 @@ use soroban_sdk::{contractevent, BytesN};
 
 use crate::types::RoundStatus;
 
+/// Published when a new beacon round opens and begins accepting commits.
 #[contractevent]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RoundOpened {

@@ -1,5 +1,6 @@
 use soroban_sdk::contracterror;
 
+/// Error codes returned by the vault contract.
 #[contracterror]
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[repr(u32)]

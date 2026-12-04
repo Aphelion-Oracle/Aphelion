@@ -38,6 +38,8 @@
 //! that expires would let a replayed submission through, and a price that
 //! expires reads as "never published" to a consumer.
 
+// Internal modules: error codes, event structs, consensus math, message
+// encoding, and storage/parameter types.
 mod error;
 mod events;
 mod math;
