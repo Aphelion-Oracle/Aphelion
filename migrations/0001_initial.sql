@@ -7,6 +7,8 @@
 -- reporting a bad price needs to show what its sources said at the time, and
 -- the nonce sequence must survive a restart or the aggregator will reject the
 -- node's next submission as a replay.
+--
+-- Applied in order: 0001 → 0002 → 0003 → 0004. Run via sqlx migrate run.
 
 -- ---------------------------------------------------------------------------
 -- Raw observations, one row per (source, feed, poll).
