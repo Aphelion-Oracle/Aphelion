@@ -40,6 +40,7 @@ trap 'rm -rf "$BIN" "$WORK"' EXIT
 
 PASSED=0
 FAILED=0
+SUITE_START=$SECONDS
 
 # run <chain-patch> <record-patch> [args...]
 #
@@ -276,4 +277,5 @@ case_is "--help prints the usage block" 0 "treat warnings as failures"
 
 echo
 printf '%d passed, %d failed\n' "$PASSED" "$FAILED"
+printf 'completed in %ds\n' "$(( SECONDS - SUITE_START ))"
 (( FAILED == 0 ))
