@@ -20,7 +20,7 @@ pub mod message;
 pub mod price;
 
 pub use feed::{FeedId, FeedIdError};
-pub use math::{deviation_bps, mean, stddev, weighted_median, WeightedSample};
+pub use math::{clamp_to_bps, deviation_bps, mean, stddev, weighted_median, WeightedSample};
 pub use message::{MessageError, PriceMessage, DOMAIN_SEPARATOR, MESSAGE_LEN};
 pub use price::{Price, PriceError, PRICE_DECIMALS, PRICE_SCALE};
 

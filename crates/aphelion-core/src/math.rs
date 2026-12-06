@@ -132,6 +132,18 @@ pub fn deviation_bps(value: i128, reference: i128) -> u32 {
     u32::try_from(bps).unwrap_or(u32::MAX)
 }
 
+/// Clamp a raw basis-points value to the valid `[0, BPS_DENOMINATOR]` range.
+///
+/// Callers that derive a bps figure through arithmetic (e.g. half a spread,
+/// or a sum of confidence contributions) can produce values above 10 000 in
+/// degenerate but legal inputs. Clamping at the boundary is correct: a
+/// confidence interval wider than 100 % is not meaningful, and a consumer
+/// that reads it as such may widen its own safety margins without bound.
+#[inline]
+pub fn clamp_to_bps(bps: u32) -> u32 {
+    bps.min(BPS_DENOMINATOR)
+}
+
 /// Time-weighted average of `(timestamp, price)` observations over the window
 /// `[window_start, now]`.
 ///
@@ -271,6 +283,15 @@ mod tests {
         assert_eq!(deviation_bps(110, 100), 1_000); // +10%
         assert_eq!(deviation_bps(90, 100), 1_000); // -10%
         assert_eq!(deviation_bps(100, 0), u32::MAX);
+    }
+
+    #[test]
+    fn clamp_to_bps_caps_at_denominator() {
+        assert_eq!(clamp_to_bps(0), 0);
+        assert_eq!(clamp_to_bps(5_000), 5_000);
+        assert_eq!(clamp_to_bps(10_000), 10_000);
+        assert_eq!(clamp_to_bps(10_001), 10_000);
+        assert_eq!(clamp_to_bps(u32::MAX), 10_000);
     }
 
     #[test]

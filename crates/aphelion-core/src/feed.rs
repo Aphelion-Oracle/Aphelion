@@ -52,6 +52,12 @@ impl FeedId {
         &self.0
     }
 
+    /// Number of bytes in this feed id. Always in `1..=FEED_ID_MAX_LEN`.
+    #[inline]
+    pub fn len(&self) -> usize {
+        self.0.len()
+    }
+
     /// Fixed-width encoding used inside the signed payload: the ASCII symbol
     /// followed by zero padding out to [`FEED_ID_PADDED_LEN`].
     pub fn to_padded_bytes(&self) -> [u8; FEED_ID_PADDED_LEN] {
@@ -135,6 +141,12 @@ mod tests {
     fn accepts_symbol_safe_ids() {
         assert!(FeedId::new("BTC_USD").is_ok());
         assert!(FeedId::new("XLM").is_ok());
+    }
+
+    #[test]
+    fn len_matches_the_string_length() {
+        assert_eq!(FeedId::new("BTC_USD").unwrap().len(), 7);
+        assert_eq!(FeedId::new("X").unwrap().len(), 1);
     }
 
     #[test]
