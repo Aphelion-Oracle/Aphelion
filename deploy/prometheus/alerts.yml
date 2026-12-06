@@ -105,6 +105,23 @@ groups:
           summary: "Submissions failing for {{ $labels.feed }}"
           description: "Check RPC reachability, the submitter account's balance, and node registration."
 
+      - alert: AphelionSweepSuccessRateLow
+        # A persistent partial outage across sources — not every exchange down
+        # (that fires AphelionNodeNotSubmitting) but enough to narrow the
+        # pool dangerously. 70 % means at least three of the default five
+        # (binance, kraken, coinbase, okx, bybit) have been failing for ten
+        # minutes straight.
+        expr: aphelion_sweep_success_rate < 0.7
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Only {{ $value | humanizePercentage }} of source polls succeeding"
+          description: >-
+            Multiple exchanges are failing or rate-limiting. The node may be
+            unable to gather enough sources to publish. Check /v1/sources for
+            per-venue error counts.
+
       - alert: AphelionUnearnedWeight
         # Not a fault in this node, and deliberately a warning rather than a
         # page: it is weight held by *other* nodes that have stopped earning it,
