@@ -38,6 +38,14 @@ if [[ ! "$PUBKEY" =~ ^[0-9a-fA-F]{64}$ ]]; then
     exit 65
 fi
 
+# A stake of zero would satisfy `>= 0` comparisons in validation but would
+# register the node with no skin in the game. Reject it here rather than
+# letting the contract decide: a sentence is clearer than contract error #N.
+if (( STAKE <= 0 )); then
+    echo "error: stake must be greater than zero stroops" >&2
+    exit 65
+fi
+
 command -v stellar >/dev/null 2>&1 || {
     echo "error: the stellar CLI is not installed." >&2
     echo "see https://developers.stellar.org/docs/tools/developer-tools/cli/stellar-cli" >&2
