@@ -34,9 +34,20 @@ cargo build \
     --target "$TARGET" \
     --release
 
+# A build that exits zero but emits no artefacts is indistinguishable from a
+# successful one to every caller that just checks the exit code. Fail loudly
+# here so deploy.sh never silently deploys nothing.
+shopt -s nullglob
+wasms=("$OUT"/*.wasm)
+if (( ${#wasms[@]} == 0 )); then
+    echo "error: build succeeded but no .wasm artefacts found in $OUT" >&2
+    exit 1
+fi
+shopt -u nullglob
+
 echo
 printf '%-34s %10s\n' "CONTRACT" "BYTES"
-for wasm in "$OUT"/*.wasm; do
+for wasm in "${wasms[@]}"; do
     printf '%-34s %10s\n' "$(basename "$wasm")" "$(stat -c%s "$wasm" 2>/dev/null || stat -f%z "$wasm")"
 done
 
