@@ -10,14 +10,20 @@ RETURNS BIGINT AS $$
 DECLARE
     removed BIGINT := 0;
     batch   BIGINT := 0;
+    effective_chunk INT;
 BEGIN
+    -- Silently clamp to a sensible range so a misconfigured caller cannot
+    -- produce a chunk of 0 (infinite loop) or a chunk so large it locks the
+    -- table for seconds at a time.
+    effective_chunk := GREATEST(100, LEAST(chunk_size, 50000));
+
     LOOP
         DELETE FROM raw_prices
         WHERE id IN (
             SELECT id FROM raw_prices
             WHERE observed_at < now() - older_than
             ORDER BY id
-            LIMIT chunk_size
+            LIMIT effective_chunk
         );
         GET DIAGNOSTICS batch = ROW_COUNT;
         removed := removed + batch;
