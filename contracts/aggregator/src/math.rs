@@ -152,6 +152,16 @@ pub fn deviation_bps(value: i128, reference: i128) -> u32 {
     }
 }
 
+/// Clamp a raw basis-points value to `[0, BPS_DENOMINATOR]`.
+///
+/// Mirrors `aphelion_core::clamp_to_bps`. Used wherever the contract computes
+/// a confidence half-width or a penalty fraction through arithmetic and the
+/// intermediate result may exceed 10 000 on degenerate but valid inputs.
+#[inline]
+pub fn clamp_bps(bps: u32) -> u32 {
+    if bps > BPS_DENOMINATOR { BPS_DENOMINATOR } else { bps }
+}
+
 /// Time-weighted average of `(timestamp, price)` observations over
 /// `[window_start, now]`.
 ///
