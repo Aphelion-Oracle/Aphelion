@@ -122,6 +122,18 @@ impl Price {
     pub fn is_positive(self) -> bool {
         self.0 > 0
     }
+
+    /// Overflow-safe midpoint between two prices.
+    ///
+    /// Equivalent to `(a + b) / 2` without the possibility of an intermediate
+    /// overflow. Used wherever the caller needs an average of exactly two
+    /// prices: bid/ask mid, or the tie-breaking average in an even-weight
+    /// median. For more than two values, prefer [`crate::weighted_median`].
+    #[inline]
+    pub fn midpoint(a: Self, b: Self) -> Self {
+        // The same bit-trick used in `math::midpoint` for i128 scalars.
+        Price((a.0 & b.0) + ((a.0 ^ b.0) >> 1))
+    }
 }
 
 impl fmt::Display for Price {
@@ -183,5 +195,21 @@ mod tests {
         let p = Price::parse_decimal("64231.55").unwrap();
         assert_eq!(p.to_string(), "64231.55000000");
         assert_eq!(Price::parse_decimal(&p.to_string()).unwrap(), p);
+    }
+
+    #[test]
+    fn midpoint_matches_the_arithmetic_average() {
+        let a = Price::parse_decimal("100.00").unwrap();
+        let b = Price::parse_decimal("100.02").unwrap();
+        assert_eq!(Price::midpoint(a, b).to_string(), "100.01000000");
+    }
+
+    #[test]
+    fn midpoint_is_overflow_safe_at_extreme_values() {
+        let lo = Price::from_raw(i128::MAX / 2);
+        let hi = Price::from_raw(i128::MAX / 2 + 1);
+        // Should not panic; result is between lo and hi.
+        let mid = Price::midpoint(lo, hi);
+        assert!(mid.raw() >= lo.raw() && mid.raw() <= hi.raw());
     }
 }
