@@ -1,2 +1,10 @@
 # Deployment records written by scripts/deploy.sh land here as <network>.json.
 # This file keeps the directory tracked by git when no deployments exist yet.
+#
+# Each record is a JSON object with the following top-level keys:
+#   network, network_passphrase, rpc_url, deployer, admin, guardian, token,
+#   contracts (registry, aggregator, slashing, governance, randomness?),
+#   deployed_at.
+#
+# scripts/verify-deployment.sh reads a record from this directory and checks
+# every contract it names. Set APHELION_DEPLOYMENT_RECORD to override the path.
