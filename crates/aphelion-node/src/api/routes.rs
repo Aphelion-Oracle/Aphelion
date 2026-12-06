@@ -326,6 +326,7 @@ async fn feeds(State(state): State<AppState>) -> Json<serde_json::Value> {
         .map(|f| {
             json!({
                 "id": f.id,
+                "id_len": f.id.len(),
                 "confidence_bps": f.confidence_bps,
                 "sources": f.sources.keys().collect::<Vec<_>>(),
             })

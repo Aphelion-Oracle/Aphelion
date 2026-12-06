@@ -9,7 +9,7 @@
 //! Everything here is a pure function of its inputs so that a disputed round
 //! can be replayed exactly from the observations stored in `raw_prices`.
 
-use aphelion_core::{deviation_bps, stddev, weighted_median, FeedId, Price, WeightedSample};
+use aphelion_core::{clamp_to_bps, deviation_bps, stddev, weighted_median, FeedId, Price, WeightedSample};
 use chrono::{DateTime, Utc};
 
 use crate::db::Observation;
@@ -189,11 +189,13 @@ impl Aggregated {
 /// disagree more than usual the node says so rather than claiming a precision
 /// it does not have. Consumers use this to widen their own safety margins, so
 /// understating it is the dangerous direction.
+///
+/// The result is clamped to `[0, BPS_DENOMINATOR]`. A spread between two
+/// extremely divergent surviving sources could otherwise produce a half-width
+/// above 100 %, which is not a meaningful confidence interval.
 pub fn confidence_bps(agg: &Aggregated, configured_floor: u32) -> u32 {
     let observed = agg.spread_bps / 2;
-    configured_floor
-        .max(observed)
-        .min(aphelion_core::BPS_DENOMINATOR)
+    clamp_to_bps(configured_floor.max(observed))
 }
 
 #[cfg(test)]
