@@ -153,6 +153,18 @@ impl Collector {
                 failed += 1;
             }
         }
+
+        // Record the fraction of polls that succeeded so dashboards can alert
+        // on a persistent partial outage without waiting for stale-submission
+        // alarms to fire. Zero when there are no tasks (all feeds are
+        // unconfigured for every source), which is an operator config problem
+        // rather than a source one.
+        let total = ok + failed;
+        if total > 0 {
+            let success_rate = ok as f64 / total as f64;
+            metrics::gauge!("aphelion_sweep_success_rate").set(success_rate);
+        }
+
         (ok, failed)
     }
 }

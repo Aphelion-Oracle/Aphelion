@@ -174,8 +174,7 @@ pub(crate) fn mid_price(
             detail: format!("spread {spread_bps} bps exceeds {MAX_SPREAD_BPS} bps limit"),
         });
     }
-    Ok(Price::from_raw((bid.raw() + ask.raw()) / 2))
-}
+    Ok(Price::midpoint(bid, ask))}
 
 /// 5% — generous enough for a thin long-tail pair, tight enough to catch a
 /// venue publishing a placeholder on one side.
